@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drinks - Carta de Drinks</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <%- include('../partials/sidebar', { active: 'drinks' }) %>
+    <main class="main-content">
+      <%- include('../partials/flash') %>
+
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Drinks</h1>
+          <p class="page-subtitle"><%= drinks.length %> drinks cadastrados</p>
+        </div>
+        <a href="/admin/drinks/new" class="btn btn-primary btn-md">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Novo Drink
+        </a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number"><%= drinks.length %></div>
+          <div class="stat-label">Drinks</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number"><%= categories.length %></div>
+          <div class="stat-label">Categorias</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number"><%= drinks.filter(d => d.isAlcoholic).length %></div>
+          <div class="stat-label">Com Alcool</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number"><%= drinks.filter(d => !d.isAlcoholic).length %></div>
+          <div class="stat-label">Sem Alcool</div>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Codigo</th>
+              <th>Categoria</th>
+              <th>Preco</th>
+              <th>Tipo</th>
+              <th>Acoes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% drinks.forEach(drink => { %>
+              <tr>
+                <td class="drink-name-cell"><strong><%= drink.name %></strong></td>
+                <td><%= drink.code || '\u2014' %></td>
+                <td><span class="badge"><%= drink.categoryName || 'Sem categoria' %></span></td>
+                <td><%= drink.price || '\u2014' %></td>
+                <td>
+                  <% if (drink.isAlcoholic) { %>
+                    <span class="badge badge-alc">Alcool</span>
+                  <% } else { %>
+                    <span class="badge badge-free">Sem Alcool</span>
+                  <% } %>
+                </td>
+                <td class="actions-cell">
+                  <a href="/admin/drinks/<%= drink.id %>/edit" class="btn btn-sm btn-ghost" title="Editar">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  </a>
+                  <form action="/admin/drinks/<%= drink.id %>/delete" method="POST" class="inline-form" onsubmit="return confirm('Remover este drink?')">
+                    <button type="submit" class="btn btn-sm btn-ghost-danger" title="Remover">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

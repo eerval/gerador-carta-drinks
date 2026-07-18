@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novo Tema - Carta de Drinks</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <%- include('../partials/sidebar', { active: 'themes' }) %>
+    <main class="main-content">
+      <%- include('../partials/flash') %>
+
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Novo Tema</h1>
+          <p class="page-subtitle">Crie um visual personalizado para a carta</p>
+        </div>
+        <a href="/admin/themes" class="btn btn-ghost btn-md">&larr; Voltar</a>
+      </div>
+
+      <form action="/admin/themes" method="POST" class="form-card">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Nome do Tema *</label>
+            <input type="text" id="name" name="name" required placeholder="Ex: Escuro Elegante">
+          </div>
+          <div class="form-group">
+            <label for="bg">Cor de Fundo</label>
+            <div class="color-input">
+              <input type="color" id="bg" name="bg" value="#121212">
+              <input type="text" class="color-text" data-for="bg" value="#121212">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="accent">Cor de Destaque</label>
+            <div class="color-input">
+              <input type="color" id="accent" name="accent" value="#c8a870">
+              <input type="text" class="color-text" data-for="accent" value="#c8a870">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="text">Cor do Texto</label>
+            <div class="color-input">
+              <input type="color" id="text" name="text" value="#e0e0e0">
+              <input type="text" class="color-text" data-for="text" value="#e0e0e0">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cardBg">Cor do Card</label>
+            <div class="color-input">
+              <input type="color" id="cardBg" name="cardBg" value="#1a1a1a">
+              <input type="text" class="color-text" data-for="cardBg" value="#1a1a1a">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cardBorder">Cor da Borda do Card</label>
+            <div class="color-input">
+              <input type="color" id="cardBorder" name="cardBorder" value="#2a2a2a">
+              <input type="text" class="color-text" data-for="cardBorder" value="#2a2a2a">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="heading">Fonte dos Titulos</label>
+            <select id="heading" name="heading">
+              <option value="Georgia, serif">Georgia</option>
+              <option value="Playfair Display, serif">Playfair Display</option>
+              <option value="Garamond, serif">Garamond</option>
+              <option value="Arial, sans-serif">Arial</option>
+              <option value="Helvetica, sans-serif">Helvetica</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bodyFont">Fonte do Corpo</label>
+            <select id="bodyFont" name="bodyFont">
+              <option value="Helvetica, Arial, sans-serif">Helvetica</option>
+              <option value="Arial, sans-serif">Arial</option>
+              <option value="Georgia, serif">Georgia</option>
+              <option value="Verdana, sans-serif">Verdana</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <a href="/admin/themes" class="btn btn-ghost btn-md">Cancelar</a>
+          <button type="submit" class="btn btn-primary btn-md">Criar Tema</button>
+        </div>
+      </form>
+    </main>
+  </div>
+  <script>
+    document.querySelectorAll('.color-input').forEach(group => {
+      const color = group.querySelector('input[type="color"]');
+      const text = group.querySelector('.color-text');
+      color.addEventListener('input', () => text.value = color.value);
+      text.addEventListener('input', () => { if (/^#[0-9A-Fa-f]{6}$/.test(text.value)) color.value = text.value; });
+    });
+  </script>
+</body>
+</html>

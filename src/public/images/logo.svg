@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="900" height="220" viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg">
+
+    <defs>
+        <style>
+            .title{
+                font-family:Inter,Manrope,"Segoe UI",Arial,sans-serif;
+                font-size:70px;
+                font-weight:700;
+            }
+
+            .subtitle{
+                font-family:Inter,Manrope,"Segoe UI",Arial,sans-serif;
+                font-size:18px;
+                font-weight:600;
+                letter-spacing:5px;
+            }
+        </style>
+    </defs>
+
+    <!-- Ícone -->
+    <rect
+        x="20"
+        y="20"
+        width="160"
+        height="160"
+        rx="32"
+        fill="#B84D1C"/>
+
+    <!-- Brilho superior -->
+    <path
+        d="M50 38
+           L54 50
+           L66 54
+           L54 58
+           L50 70
+           L46 58
+           L34 54
+           L46 50Z"
+        fill="#FFFFFF"/>
+
+    <!-- Brilho inferior -->
+    <path
+        d="M140 108
+           L143 116
+           L151 119
+           L143 122
+           L140 130
+           L137 122
+           L129 119
+           L137 116Z"
+        fill="#FFFFFF"
+        opacity=".9"/>
+
+    <!-- Taça -->
+    <path
+        d="M58 58
+           H142
+           L100 102
+           Z"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="6"
+        stroke-linejoin="round"
+        stroke-linecap="round"/>
+
+    <!-- Haste -->
+    <line
+        x1="100"
+        y1="102"
+        x2="100"
+        y2="138"
+        stroke="#FFFFFF"
+        stroke-width="6"
+        stroke-linecap="round"/>
+
+    <!-- Base -->
+    <line
+        x1="76"
+        y1="138"
+        x2="124"
+        y2="138"
+        stroke="#FFFFFF"
+        stroke-width="6"
+        stroke-linecap="round"/>
+
+    <!-- Palito -->
+    <line
+        x1="123"
+        y1="58"
+        x2="134"
+        y2="46"
+        stroke="#FFFFFF"
+        stroke-width="4"
+        stroke-linecap="round"/>
+
+    <!-- Azeitona -->
+    <circle
+        cx="142"
+        cy="40"
+        r="10"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="5"/>
+
+    <!-- Texto -->
+    <text
+        x="230"
+        y="96"
+        class="title"
+        fill="#4B5563">
+        Carta
+    </text>
+
+    <text
+        x="430"
+        y="96"
+        class="title"
+        fill="#B84D1C">
+        Drinks
+    </text>
+
+    <text
+        x="233"
+        y="142"
+        class="subtitle"
+        fill="#94A3B8">
+        GERADOR DE CARTAS DE DRINKS
+    </text>
+
+</svg>

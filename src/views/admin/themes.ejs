@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temas - Carta de Drinks</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <%- include('../partials/sidebar', { active: 'themes' }) %>
+    <main class="main-content">
+      <%- include('../partials/flash') %>
+
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Temas</h1>
+          <p class="page-subtitle">Escolha ou crie um visual para a carta</p>
+        </div>
+        <a href="/admin/themes/new" class="btn btn-primary btn-md">+ Novo Tema</a>
+      </div>
+
+      <div class="themes-grid">
+        <% themes.forEach(theme => { %>
+          <div class="theme-card <%= theme.isActive ? 'theme-active' : '' %>">
+            <div class="theme-preview" style="background-color: <%= theme.configParsed.colors.bg %>;">
+              <div class="theme-preview-header" style="border-color: <%= theme.configParsed.colors.accent %>;">
+                <h3 style="color: <%= theme.configParsed.colors.accent %>;">Carta de Drinks</h3>
+              </div>
+              <div class="theme-preview-card" style="background-color: <%= theme.configParsed.colors.cardBg %>; border-color: <%= theme.configParsed.colors.cardBorder %>;">
+                <div style="color: <%= theme.configParsed.colors.accent %>;">Mojito</div>
+                <div style="color: <%= theme.configParsed.colors.text %>; font-size: 0.7rem;">60 ml de Rum branco</div>
+                <div class="theme-preview-badge" style="background-color: <%= theme.configParsed.colors.accent %>; color: <%= theme.configParsed.colors.bg %>;">Citrico Refrescante</div>
+              </div>
+            </div>
+            <div class="theme-info">
+              <h3 class="theme-name">
+                <%= theme.name %>
+                <% if (theme.isBuiltin) { %>
+                  <span class="badge badge-sm">Padrao</span>
+                <% } %>
+                <% if (theme.isActive) { %>
+                  <span class="badge badge-sm badge-active">Ativo</span>
+                <% } %>
+              </h3>
+              <div class="theme-actions">
+                <% if (!theme.isActive) { %>
+                  <form action="/admin/themes/<%= theme.id %>/activate" method="POST" class="inline-form">
+                    <button type="submit" class="btn btn-sm btn-primary">Ativar</button>
+                  </form>
+                <% } %>
+                <% if (!theme.isBuiltin) { %>
+                  <form action="/admin/themes/<%= theme.id %>/delete" method="POST" class="inline-form" onsubmit="return confirm('Remover este tema?')">
+                    <button type="submit" class="btn btn-sm btn-ghost-danger">Remover</button>
+                  </form>
+                <% } %>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </main>
+  </div>
+  <script>
+    document.querySelectorAll('.color-input').forEach(group => {
+      const color = group.querySelector('input[type="color"]');
+      const text = group.querySelector('.color-text');
+      color.addEventListener('input', () => text.value = color.value);
+      text.addEventListener('input', () => { if (/^#[0-9A-Fa-f]{6}$/.test(text.value)) color.value = text.value; });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+html{background-color:var(--bg)}
+
+
+.print-toolbar{
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  z-index:1000;
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.layout-toggle{
+  display:flex;
+  gap:4px;
+  background:rgba(255,255,255,.08);
+  border-radius:50px;
+  padding:4px;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  box-shadow:0 4px 20px rgba(0,0,0,.25), inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.layout-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 14px;
+  border:none;
+  border-radius:50px;
+  background:transparent;
+  color:var(--accent);
+  font-family:var(--font-body);
+  font-size:12px;
+  font-weight:500;
+  cursor:pointer;
+  transition:all .2s ease;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.layout-btn:hover{
+  background:rgba(255,255,255,.06);
+}
+.layout-btn.active{
+  background:var(--accent);
+  color:var(--bg);
+  box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+.layout-btn svg{width:14px;height:14px;flex-shrink:0}
+@media print{.print-toolbar{display:none!important}}
+@page{size:landscape;margin:4mm 6mm 10mm 6mm;@bottom-center{content:"Página " counter(page) " / " counter(pages);font-size:8pt;color:#888;font-family:'Segoe UI','Helvetica Neue',sans-serif}}
+.print-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:12px 22px;
+  border:none;
+  border-radius:50px;
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  color:var(--accent);
+  font-family:var(--font-body);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .25s ease;
+  box-shadow:0 4px 20px rgba(0,0,0,.25), inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.print-btn:hover{
+  background:var(--accent);
+  color:var(--bg);
+  box-shadow:0 6px 28px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.1);
+  transform:translateY(-2px);
+}
+.print-btn svg{transition:all .25s ease}
+.print-btn:hover svg{stroke:var(--bg)}
+
+body{
+  font-family:var(--font-body);
+  color:var(--text);
+  background-color:var(--bg);
+  margin:0;padding:0;
+  line-height:1.4;
+}
+
+.menu-header{
+  text-align:center;
+  margin-bottom:15px;
+  border-bottom:1px solid var(--header-border);
+  padding-bottom:8px;
+}
+.menu-header h1{
+  color:var(--accent);
+  font-family:var(--font-heading);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:19pt;
+  margin:0;
+}
+.menu-header p{
+  color:var(--header-subtitle);
+  font-size:11pt;
+  margin:0;
+  letter-spacing:1px;
+}
+
+.section-title{
+  color:var(--section-title);
+  font-family:var(--font-heading);
+  font-size:18pt;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  margin:25px 0 15px 0;
+  border-left:4px solid var(--section-border);
+  padding-left:10px;
+  page-break-after:avoid;
+}
+
+.category-section{
+  margin-bottom:20px;
+}
+.drinks-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  column-gap:20mm;
+  row-gap:15px;
+}
+
+.drinks-vertical{
+  display:block;
+}
+.drinks-vertical .drink-item{
+  width:100%;
+}
+.drink-item{
+  page-break-inside:avoid;
+  background-color:var(--card-bg);
+  border-radius:6px;
+  padding:12px 15px;
+  margin-bottom:15px;
+  border:1px solid var(--card-border);
+}
+
+.drink-header{
+  display:block;
+  margin-bottom:6px;
+}
+
+.drink-title{
+  font-family:var(--font-heading);
+  color:var(--accent);
+  font-size:13pt;
+  font-weight:bold;
+  text-transform:uppercase;
+}
+
+.drink-price{
+  float:right;
+  color:var(--text);
+  font-size:12pt;
+  font-weight:bold;
+}
+
+.drink-meta{
+  font-size:9pt;
+  font-style:italic;
+  color:var(--meta);
+  margin-bottom:8px;
+}
+
+.ingredients{
+  margin:0 0 8px 18px;
+  padding:0;
+  font-size:9.5pt;
+  color:var(--text);
+}
+.ingredients li{
+  margin-bottom:2px;
+}
+
+.instructions{
+  font-size:9.5pt;
+  color:var(--instructions);
+  margin-bottom:6px;
+  text-align:justify;
+}
+.instructions b{
+  color:var(--instructions-strong);
+}
+
+.flavor-profile{
+  display:inline-block;
+  font-size:8.5pt;
+  font-weight:bold;
+  color:var(--flavor-text);
+  background-color:var(--flavor-bg);
+  padding:3px 8px;
+  border-radius:3px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-top:5px;
+}

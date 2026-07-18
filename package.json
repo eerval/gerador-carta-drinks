@@ -1,0 +1,28 @@
+{
+  "name": "gerador-carta-drinks",
+  "version": "1.0.0",
+  "description": "Gerador de Carta de Drinks - PDF + Interface Web",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js"
+  },
+  "keywords": [
+    "drinks",
+    "menu",
+    "pdf",
+    "cocktail"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.11.1",
+    "better-sqlite3-session-store": "^0.1.0",
+    "connect-sqlite3": "^0.9.17",
+    "dotenv": "^17.4.2",
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "puppeteer-core": "^25.3.0"
+  }
+}

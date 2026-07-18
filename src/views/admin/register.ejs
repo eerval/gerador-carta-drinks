@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar - Carta de Drinks</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="auth-page">
+  <div class="auth-banner">
+    <div class="auth-banner-title">Carta de Drinks</div>
+    <div class="auth-banner-sub">Crie sua conta para comecar a gerenciar sua carta de drinks.</div>
+  </div>
+  <div class="auth-panel">
+    <div class="auth-panel-inner">
+      <div class="auth-header">
+        <h1>Criar Conta</h1>
+        <p>Preencha os dados para se registrar</p>
+      </div>
+      <%- include('../partials/flash') %>
+      <form action="/register" method="POST" class="auth-form">
+        <div class="form-group">
+          <label for="username">Usuario</label>
+          <input type="text" id="username" name="username" required autofocus>
+        </div>
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <input type="password" id="password" name="password" required minlength="4">
+        </div>
+        <div class="form-group">
+          <label for="passwordConfirm">Confirmar Senha</label>
+          <input type="password" id="passwordConfirm" name="passwordConfirm" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-md">Criar Conta</button>
+      </form>
+      <p class="auth-footer"><a href="/login">Voltar ao login</a></p>
+    </div>
+  </div>
+</body>
+</html>

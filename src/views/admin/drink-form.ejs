@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= drink ? 'Editar Drink' : 'Novo Drink' %> - Carta de Drinks</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <%- include('../partials/sidebar', { active: drink ? 'dashboard' : 'new-drink' }) %>
+    <main class="main-content">
+      <%- include('../partials/flash') %>
+
+      <div class="page-header">
+        <div>
+          <h1 class="page-title"><%= drink ? 'Editar Drink' : 'Novo Drink' %></h1>
+          <p class="page-subtitle"><%= drink ? 'Atualize as informacoes do drink' : 'Preencha os dados para criar um novo drink' %></p>
+        </div>
+        <a href="/admin" class="btn btn-ghost btn-md">&larr; Voltar</a>
+      </div>
+
+      <form action="<%= drink ? '/admin/drinks/' + drink.id : '/admin/drinks' %>" method="POST" class="form-card">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Nome do Drink *</label>
+            <input type="text" id="name" name="name" value="<%= drink ? drink.name : '' %>" required>
+          </div>
+
+          <div class="form-group">
+            <label for="code">Codigo</label>
+            <input type="text" id="code" name="code" value="<%= drink ? (drink.code || '') : '' %>" placeholder="Ex: 300/301">
+          </div>
+
+          <div class="form-group">
+            <label for="price">Preco</label>
+            <input type="text" id="price" name="price" value="<%= drink ? (drink.price || '') : '' %>" placeholder="Ex: 20,00">
+          </div>
+
+          <div class="form-group">
+            <label for="categoryId">Categoria</label>
+            <select id="categoryId" name="categoryId">
+              <option value="">Selecione...</option>
+              <% categories.forEach(cat => { %>
+                <option value="<%= cat.id %>" <%= drink && drink.categoryId === cat.id ? 'selected' : '' %>><%= cat.name %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="serving">Servir em</label>
+            <input type="text" id="serving" name="serving" value="<%= drink ? (drink.serving || '') : '' %>" placeholder="Ex: Copo longo">
+          </div>
+
+          <div class="form-group">
+            <label for="decoration">Decoracao</label>
+            <input type="text" id="decoration" name="decoration" value="<%= drink ? (drink.decoration || '') : '' %>" placeholder="Ex: Fatia de laranja">
+          </div>
+
+          <div class="form-group">
+            <label for="flavorProfile">Perfil de Sabor</label>
+            <input type="text" id="flavorProfile" name="flavorProfile" value="<%= drink ? (drink.flavorProfile || '') : '' %>" placeholder="Ex: Citrico Refrescante">
+          </div>
+
+          <div class="form-group">
+            <label for="meta">Informacoes Extras</label>
+            <input type="text" id="meta" name="meta" value="<%= drink ? (drink.meta || '') : '' %>" placeholder="Sabores, opcoes, etc.">
+          </div>
+        </div>
+
+        <div class="form-group form-group-full">
+          <label for="ingredients">Ingredientes (um por linha)</label>
+          <textarea id="ingredients" name="ingredients" rows="6" placeholder="50 ml de vodka&#10;25 ml de suco de limao&#10;Agua com gas para completar"><%= drink ? drink.ingredientsList : '' %></textarea>
+          <small class="form-help">Digite cada ingrediente em uma linha separada</small>
+        </div>
+
+        <div class="form-group form-group-full">
+          <label for="instructions">Modo de Preparo *</label>
+          <textarea id="instructions" name="instructions" rows="4" required><%= drink ? drink.instructions : '' %></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" name="isAlcoholic" <%= drink && !drink.isAlcoholic ? '' : 'checked' %>>
+            <span>Contem alcool</span>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <a href="/admin" class="btn btn-ghost btn-md">Cancelar</a>
+          <button type="submit" class="btn btn-primary btn-md">
+            <%= drink ? 'Salvar Alteracoes' : 'Criar Drink' %>
+          </button>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<% if (flash) { %>
+  <div class="flash flash-<%= flash.type %>">
+    <%= flash.message %>
+    <button class="flash-close" onclick="this.parentElement.remove()">&times;</button>
+  </div>
+<% } %>

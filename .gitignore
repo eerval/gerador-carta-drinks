@@ -1,0 +1,8 @@
+node_modules/
+database.sqlite
+database.sqlite-shm
+database.sqlite-wal
+.env
+*.pdf
+design-system.html
+gemini-code-*.py

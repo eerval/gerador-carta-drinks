@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta_de_Drinks_-_<%= config.name.replace(/\s+/g, '_') %></title>
+  <link rel="stylesheet" href="/css/carta.css">
+  <style>
+    :root {
+      --bg: <%= config.colors.bg %>;
+      --accent: <%= config.colors.accent %>;
+      --text: <%= config.colors.text %>;
+      --card-bg: <%= config.colors.cardBg %>;
+      --card-border: <%= config.colors.cardBorder %>;
+      --section-title: <%= config.colors.sectionTitle %>;
+      --section-border: <%= config.colors.sectionBorder %>;
+      --meta: <%= config.colors.meta %>;
+      --instructions: <%= config.colors.instructions %>;
+      --instructions-strong: <%= config.colors.instructionsStrong %>;
+      --flavor-bg: <%= config.colors.flavorBg %>;
+      --flavor-text: <%= config.colors.flavorText %>;
+      --header-border: <%= config.colors.headerBorder %>;
+      --header-subtitle: <%= config.colors.headerSubtitle %>;
+      --doses-cell: <%= config.colors.dosesCell %>;
+      --font-heading: <%= config.fonts.heading %>;
+      --font-body: <%= config.fonts.body %>;
+    }
+  </style>
+</head>
+<body class="<%= isPrint ? 'print-mode' : '' %>">
+  <% if (!isPrint) { %>
+  <div class="print-toolbar">
+    <div class="layout-toggle">
+      <a href="?layout=grid" class="layout-btn <%= layout === 'grid' ? 'active' : '' %>">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Lado a lado
+      </a>
+      <a href="?layout=vertical" class="layout-btn <%= layout === 'vertical' ? 'active' : '' %>">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        Vertical
+      </a>
+    </div>
+    <button onclick="window.location.href='/carta/pdf?layout=<%= layout %>'" class="print-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Baixar PDF
+    </button>
+  </div>
+  <% } %>
+
+  <div class="menu-header">
+    <h1>Carta de Drinks</h1>
+    <p><%= config.name %></p>
+  </div>
+
+  <div class="menu-container">
+    <% categories.forEach(cat => { %>
+      <% if (drinksByCategory[cat.id].drinks.length > 0) { %>
+        <div class="category-section">
+          <div class="section-title"><%= cat.name %></div>
+          <div class="drinks-<%= layout %>">
+            <% drinksByCategory[cat.id].drinks.forEach(drink => { %>
+              <div class="drink-item">
+                <div class="drink-header">
+                  <span class="drink-title">
+                    <%= drink.code ? drink.code + ' - ' : '' %><%= drink.name %>
+                  </span>
+                  <% if (drink.price) { %>
+                    <span class="drink-price"><%= drink.price %></span>
+                  <% } %>
+                </div>
+
+                <% if (drink.meta) { %>
+                  <div class="drink-meta"><%= drink.meta %></div>
+                <% } %>
+
+                <% if (drink.serving || drink.decoration) { %>
+                  <div class="drink-meta">
+                    <% if (drink.serving) { %>Servir em: <%= drink.serving %><% } %>
+                    <% if (drink.serving && drink.decoration) { %> | <% } %>
+                    <% if (drink.decoration) { %>Decoração: <%= drink.decoration %><% } %>
+                  </div>
+                <% } %>
+
+                <% const ingredients = JSON.parse(drink.ingredients); %>
+                <% if (ingredients.length > 0) { %>
+                  <ul class="ingredients">
+                    <% ingredients.forEach(ing => { %>
+                      <li><%= ing %></li>
+                    <% }) %>
+                  </ul>
+                <% } %>
+
+                <div class="instructions"><b>Como fazer:</b> <%= drink.instructions %></div>
+
+                <% if (drink.flavorProfile) { %>
+                  <div class="flavor-profile"><%= drink.flavorProfile %></div>
+                <% } %>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+      <% } %>
+    <% }) %>
+  </div>
+</body>
+</html>
