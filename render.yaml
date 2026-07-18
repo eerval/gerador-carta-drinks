@@ -11,13 +11,5 @@ services:
         value: 22
       - key: SESSION_SECRET
         generateValue: true
-      - key: DB_PATH
-        value: /var/data/database.sqlite
-      - key: CHROME_PATH
-        value: /usr/bin/chromium-browser
       - key: PORT
         value: "3001"
-    disk:
-      name: sqlite-data
-      mountPath: /var/data
-      sizeGB: 1

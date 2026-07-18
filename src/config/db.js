@@ -1,9 +1,14 @@
 require('dotenv').config();
 const Database = require('better-sqlite3');
 const path = require('path');
-const bcrypt = require('bcryptjs');
+const fs = require('fs');
 
 const dbPath = path.resolve(process.env.DB_PATH || './database.sqlite');
+
+try {
+  fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+} catch (_) {}
+
 const db = new Database(dbPath);
 
 db.pragma('journal_mode = WAL');

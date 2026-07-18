@@ -64,3 +64,10 @@ app.listen(PORT, () => {
   console.log(`  Admin: http://localhost:${PORT}/login`);
   console.log(`  Carta: http://localhost:${PORT}/carta\n`);
 });
+
+process.on('uncaughtException', err => {
+  console.error('UNCAUGHT:', err);
+});
+process.on('unhandledRejection', err => {
+  console.error('UNHANDLED:', err);
+});
